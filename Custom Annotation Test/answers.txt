@@ -1,11 +1,11 @@
-**1. What would happen to your framework if you forgot `@Retention(RetentionPolicy.RUNTIME)`? Why?**
+## 1. What would happen to your framework if you forgot `@Retention(RetentionPolicy.RUNTIME)`? Why?
 
 If we forget `@Retention(RetentionPolicy.RUNTIME)`, Java uses the default retention policy, which is `CLASS`. In this case, annotations are stored in the class file but are not available at runtime through Reflection. As a result, our framework cannot detect annotations like `@Component`, `@Value`, `@Range`, and `@Route` while the program is running.
 
-**2. Map each CampusBoot annotation to its Spring Boot equivalent and name one thing real Spring does that your mini-framework does not.**
+## 2. Map each CampusBoot annotation to its Spring Boot equivalent and name one thing real Spring does that your mini-framework does not.
 
-`@Component` is equivalent to Spring's `@Component`, and `@Value` is equivalent to Spring's `@Value`. `@Range` is similar to validation annotations such as `@Min` and `@Max`, while `@Route` is conceptually similar to `@GetMapping`. Real Spring Boot supports automatic component scanning, advanced dependency injection, and complete HTTP request handling, which our mini-framework does not provide.
+@Component` is equivalent to Spring's `@Component`, and `@Value` is equivalent to Spring's `@Value`. `@Range` is similar to validation annotations such as `@Min` and `@Max`, while `@Route` is conceptually similar to `@GetMapping`. Real Spring Boot supports automatic component scanning, advanced dependency injection, and complete HTTP request handling, which our mini-framework does not provide.
 
-**3. Why is `setAccessible(true)` both powerful and risky?**
+## 3. Why is `setAccessible(true)` both powerful and risky?
 
 `setAccessible(true)` allows Java Reflection to access private fields, constructors, and methods. It is powerful because our framework can inject values into private fields and invoke methods without public access. However, it is risky because it bypasses normal access control and can break encapsulation or expose sensitive internal data.
